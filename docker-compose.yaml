@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  frontend:
+    build: .
+    container_name: react-vite-tailwind
+    ports:
+      - "5173:5173"   # map port 5173 ของ container -> host
+    volumes:
+      - .:/app       # live reload
+      - /app/node_modules
+    restart: always
